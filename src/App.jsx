@@ -49,6 +49,16 @@ function FamilyMark({ className }) {
   );
 }
 
+function SiteFooter({ tone = "light" }) {
+  return (
+    <footer className={`site-footer site-footer-${tone}`}>
+      <a href="https://jascmartin.com" target="_blank" rel="noopener">
+        Built by Jason Martin Consulting
+      </a>
+    </footer>
+  );
+}
+
 function LoginPage({ message }) {
   return (
     <div className="login-page">
@@ -63,6 +73,7 @@ function LoginPage({ message }) {
         </a>
         <p className="login-fine">fam.jascmartin.com · Martin family only</p>
       </div>
+      <SiteFooter tone="dark" />
     </div>
   );
 }
@@ -148,6 +159,7 @@ export default function App() {
     return (
       <div className="login-page">
         <FamilyMark className="login-mark pulse" />
+        <SiteFooter tone="dark" />
       </div>
     );
   }
@@ -206,6 +218,7 @@ export default function App() {
       {!err && tab === "recipes" && <RecipesPage />}
       {!err && tab === "groceries" && <GroceryPage />}
       {!err && tab === "lists" && <ListsPage people={people} />}
+      <SiteFooter />
       <nav className="nav">
         {TABS.map((t) => (
           <button key={t.id} className={tab === t.id ? "active" : ""} onClick={() => setTab(t.id)}>
